@@ -23,7 +23,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .topbar { position: sticky; top: 0; z-index: 3; min-height: 56px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 24px; border-bottom: 1px solid var(--line-strong); background: rgba(245, 247, 242, .94); backdrop-filter: blur(12px); }
 .privacy-statement { color: var(--muted); font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
 .mobile-privacy { display: none; }
-.topbar-actions { display: flex; align-items: center; justify-self: end; gap: 30px; }
+.topbar-actions { display: flex; align-items: center; justify-self: end; gap: 90px; }
 .status-pill { display: flex; align-items: center; justify-self: start; gap: 8px; color: var(--ink-soft); font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .07em; }
 .status-dot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--muted); box-shadow: 0 0 0 4px var(--line); }
 .status-pill.is-logged-in .status-dot { background: var(--accent-strong); box-shadow: 0 0 0 4px var(--accent); }
