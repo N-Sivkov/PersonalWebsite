@@ -3,6 +3,7 @@ import biography from './content/en/biography.html?raw';
 import interests from './content/en/interests.html?raw';
 import achievements from './content/en/achievements.html?raw';
 import extra from './content/en/extra.html?raw';
+import restricted from './content/en/restricted.html?raw';
 
 const englishContent = {
   name: 'Alex Morgan',
@@ -23,6 +24,7 @@ const englishContent = {
   authSubmit: 'Log in',
   authSubmitting: 'Signing in…',
   sections: { Biography: biography, Interests: interests, Achievements: achievements, Extra: extra },
+  restricted,
 };
 const russianContent = {
   name: 'Alex Morgan',
@@ -43,6 +45,7 @@ const russianContent = {
   authSubmit: 'Войти',
   authSubmitting: 'Выполняется вход',
   sections: { Biography: biography, Interests: interests, Achievements: achievements, Extra: extra },
+  restricted,
 };
 const kazakhContent = {
   name: 'Alex Morgan',
@@ -63,6 +66,7 @@ const kazakhContent = {
   authSubmit: 'Log in',
   authSubmitting: 'Signing in…',
   sections: { Biography: biography, Interests: interests, Achievements: achievements, Extra: extra },
+  restricted,
 };
 
 export const content = {

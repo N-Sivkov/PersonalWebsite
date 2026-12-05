@@ -208,16 +208,14 @@ function renderAuthPage() {
 function renderRestrictedPage() {
   const copy = content[state.language];
   const paragraph = state.restrictedParagraph || 'Loading protected information…';
+  const restrictedMarkup = copy.restricted.replace('{{RESTRICTED_COPY}}', escapeHtml(paragraph));
 
   app.innerHTML = `
     <main class="site-shell restricted-shell">
       ${renderUtility(copy)}
       <section class="restricted-page">
         <button class="return-button" data-return-home type="button" aria-label="Return to homepage">←</button>
-        <div class="restricted-content">
-          <div class="restricted-placeholder" aria-label="Restricted image placeholder"><span>Image<br />placeholder</span></div>
-          <p class="restricted-copy">${escapeHtml(paragraph)}</p>
-        </div>
+        ${restrictedMarkup}
       </section>
       ${renderFooter(copy)}
     </main>
