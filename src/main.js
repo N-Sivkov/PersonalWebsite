@@ -121,8 +121,8 @@ function renderHomePage() {
         <div class="resource-group">
           <p class="resource-label">${copy.email}</p>
           <div class="resource-links">
-            <a class="resource-link" href="mailto:hello@example.com" aria-label="${copy.links.gmail}"><span class="resource-icon"><img src="${images.gmail}" alt="" /></span></a>
-            <a class="resource-link" href="mailto:hello@example.com" aria-label="${copy.links.outlook}"><span class="resource-icon"><img src="${images.outlook}" alt="" /></span></a>
+            <a class="resource-link" href="mailto:n_sivkov@kbtu.kz" aria-label="${copy.links.gmail}"><span class="resource-icon"><img src="${images.gmail}" alt="" /></span></a>
+            <a class="resource-link" href="mailto:n_sivkov@kbtu.kz" aria-label="${copy.links.outlook}"><span class="resource-icon"><img src="${images.outlook}" alt="" /></span></a>
           </div>
         </div>
       </section>
