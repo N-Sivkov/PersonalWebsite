@@ -4,7 +4,7 @@
 
 **User goals:** familiarize themselves with the website owner's personal and professional background, review their achievements, access relevant external resources and establish contact.
 
-**Project scope:** A small, lightweight personal website with modular content sections, interactive navigation, external resource and contact links, and restricted information accessible through authentication with predefined credentials; no public registration or administrative content management interface.
+**Project scope:** A small, lightweight personal website to be hosted on InfinityFree with modular content sections, interactive navigation, external resource and contact links, and restricted information accessible through authentication with predefined credentials; no public registration or administrative content management interface.
 
 
 
