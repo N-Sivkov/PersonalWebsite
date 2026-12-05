@@ -101,7 +101,7 @@ h1 { max-width: 780px; margin-bottom: 24px; font-size: clamp(48px, 7vw, 96px); f
   .mobile-privacy { display: block; justify-self: center; }
   .site-footer { display: none; }
   .privacy-statement { font-size: 9px; }
-  .topbar-actions { gap: 10px; }
+  .topbar-actions { gap: 30px; }
   .status-pill { max-width: 120px; font-size: 9px; line-height: 1.2; }
   .language-picker { gap: 5px; }
   .language-option { width: 30px; height: 30px; font-size: 8px; }
