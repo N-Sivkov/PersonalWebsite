@@ -44,7 +44,7 @@ const russianContent = {
   language: 'Язык',
   privacy: '(C) Nikita Sivkov, 2026',
   resources: 'Я на других ресурсах',
-  email: 'Написать мне письмо',
+  email: 'Написать письмо',
   restrictedAction: 'Показать конфиденциальную информацию',
   username: 'Имя пользователя',
   password: 'Пароль',
