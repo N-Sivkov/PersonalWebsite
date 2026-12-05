@@ -1,0 +1,13 @@
+{
+  "projectId": "73459522",
+  "functions": {
+    "authenticate-visitor": {
+      "hasChanged": false,
+      "hash": "58ec7b2e389c10bc6caf3b23edfd1400445435317cae43713643d9377e546179"
+    },
+    "restricted-content": {
+      "hasChanged": false,
+      "hash": "19a7fa2adc3c0332aecc1374d493b6bb6efae13362fc99f8d6f1e620d4db8280"
+    }
+  }
+}

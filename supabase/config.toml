@@ -1,0 +1,5 @@
+[functions.authenticate-visitor]
+verify_jwt = false
+
+[functions.restricted-content]
+verify_jwt = true

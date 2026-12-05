@@ -1,4 +1,11 @@
 import './styles.css';
+import {
+  getRestrictedContent,
+  getSession,
+  listenForAuthChanges,
+  signInWithCredentials,
+  signOut,
+} from './auth.js';
 
 const englishContent = {
   name: 'Alex Morgan',
@@ -8,11 +15,13 @@ const englishContent = {
   links: { github: 'GitHub', resume: 'Resume', gmail: 'GMail', outlook: 'Outlook' },
   loggedInAs: 'Logged in as',
   loggedOut: 'You are not logged in',
-  login: 'Log in / Log out',
+  login: 'Log in',
+  logout: 'Log out',
   language: 'Language',
   privacy: 'Privacy statement',
   resources: 'Find me elsewhere',
   email: 'Email me',
+  restrictedAction: 'View the sensitive info',
   sections: {
     Biography: {
       kicker: '01 / The short version',
@@ -56,32 +65,67 @@ const languageOptions = [
 const state = {
   language: 'en',
   section: 'Biography',
-  isLoggedIn: false,
-  userName: 'x',
+  session: null,
+  page: 'home',
+  authError: '',
+  isSubmitting: false,
+  restrictedParagraph: '',
 };
 
 const app = document.querySelector('#app');
 
-function render() {
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;',
+  })[character]);
+}
+
+function currentUserName() {
+  const displayName = state.session?.user?.user_metadata?.display_name;
+  return typeof displayName === 'string' && displayName ? displayName : 'x';
+}
+
+function renderUtility(copy) {
+  const authStatus = state.session ? `${copy.loggedInAs} ${escapeHtml(currentUserName())}` : copy.loggedOut;
+  const authAction = state.session
+    ? `<button class="text-button" data-auth-action="logout" type="button">${copy.logout}</button>`
+    : `<button class="text-button" data-auth-action="login" type="button">${copy.login}</button>`;
+
+  return `
+    <header class="topbar" id="topbar">
+      <span class="status-pill ${state.session ? 'is-logged-in' : ''}"><span class="status-dot"></span>${authStatus}</span>
+      <span class="privacy-statement mobile-privacy">${copy.privacy}</span>
+      <div class="topbar-actions">
+        <div class="language-picker" role="group" aria-label="${copy.language}">
+          ${languageOptions.map((option) => `<button class="language-option ${state.language === option.key ? 'is-active' : ''}" type="button" data-language="${option.key}" aria-label="${option.description}" aria-pressed="${state.language === option.key}">${option.label}</button>`).join('')}
+        </div>
+        ${authAction}
+      </div>
+    </header>
+  `;
+}
+
+function renderFooter(copy) {
+  return `<footer class="site-footer"><span class="desktop-privacy">${copy.privacy}</span></footer>`;
+}
+
+function renderHomePage() {
   const copy = content[state.language];
   const sectionKeys = Object.keys(copy.sections);
   const sectionIndex = sectionKeys.indexOf(state.section);
   const selectedKey = sectionKeys[sectionIndex === -1 ? 0 : sectionIndex];
   const activeSection = copy.sections[selectedKey];
-  const authStatus = state.isLoggedIn ? `${copy.loggedInAs} ${state.userName}` : copy.loggedOut;
+  const restrictedAction = selectedKey === 'Extra' && state.session
+    ? `<button class="restricted-action" id="restricted-button" type="button">${copy.restrictedAction}<span>↗</span></button>`
+    : '';
 
   app.innerHTML = `
     <main class="site-shell">
-      <header class="topbar" id="topbar">
-        <span class="status-pill ${state.isLoggedIn ? 'is-logged-in' : ''}"><span class="status-dot"></span>${authStatus}</span>
-        <span class="privacy-statement mobile-privacy">${copy.privacy}</span>
-        <div class="topbar-actions">
-          <div class="language-picker" role="group" aria-label="${copy.language}">
-            ${languageOptions.map((option) => `<button class="language-option ${state.language === option.key ? 'is-active' : ''}" type="button" data-language="${option.key}" aria-label="${option.description}" aria-pressed="${state.language === option.key}">${option.label}</button>`).join('')}
-          </div>
-          <button class="text-button" id="login-button" type="button">${copy.login}</button>
-        </div>
-      </header>
+      ${renderUtility(copy)}
 
       <section class="hero" id="top">
         <div class="hero-placeholder" aria-label="Portrait placeholder">
@@ -126,32 +170,99 @@ function render() {
           <div class="highlight-list">
             ${activeSection.highlights.map((highlight, index) => `<div class="highlight"><span>0${index + 1}</span><p>${highlight}</p></div>`).join('')}
           </div>
+          ${restrictedAction}
         </article>
       </section>
 
-      <footer class="site-footer">
-        <span class="desktop-privacy">${copy.privacy}</span>
-      </footer>
+      ${renderFooter(copy)}
     </main>
-
-    <div class="modal-backdrop" id="login-modal" hidden>
-      <section class="login-card" role="dialog" aria-modal="true" aria-labelledby="login-title">
-        <button class="modal-close" id="close-modal" type="button" aria-label="Close">×</button>
-        <p class="eyebrow">Prototype only</p>
-        <h2 id="login-title">Restricted area preview</h2>
-        <p>This blank prototype does not connect to a real account yet. The future sign-in flow will protect private information here.</p>
-        <button class="button button-dark modal-action" id="close-modal-action" type="button">Continue browsing</button>
-      </section>
-    </div>
   `;
 
+  bindUtilityHandlers();
   app.querySelectorAll('[data-section]').forEach((button) => {
     button.addEventListener('click', () => {
       state.section = button.dataset.section;
       render();
     });
   });
+  app.querySelector('#restricted-button')?.addEventListener('click', openRestrictedPage);
+}
 
+function renderAuthPage() {
+  app.innerHTML = `
+    <main class="auth-page">
+      <button class="return-button" data-return-home type="button" aria-label="Return to homepage">←</button>
+      <form class="auth-form" id="auth-form">
+        <div class="credential-field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" required />
+        </div>
+        <div class="credential-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <button class="auth-submit" type="submit" ${state.isSubmitting ? 'disabled' : ''}>${state.isSubmitting ? 'Signing in…' : 'Log in'}</button>
+        <p class="auth-error" aria-live="polite">${escapeHtml(state.authError)}</p>
+      </form>
+    </main>
+  `;
+
+  app.querySelector('[data-return-home]').addEventListener('click', () => {
+    state.page = 'home';
+    state.authError = '';
+    render();
+  });
+
+  app.querySelector('#auth-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const username = String(formData.get('username') || '').trim();
+    const password = String(formData.get('password') || '');
+    state.isSubmitting = true;
+    state.authError = '';
+    render();
+
+    try {
+      state.session = await signInWithCredentials(username, password);
+      state.page = 'home';
+      state.isSubmitting = false;
+      render();
+    } catch (error) {
+      state.isSubmitting = false;
+      state.authError = error instanceof Error ? error.message : 'Unable to sign in.';
+      render();
+      app.querySelector('#username').focus();
+    }
+  });
+}
+
+function renderRestrictedPage() {
+  const copy = content[state.language];
+  const paragraph = state.restrictedParagraph || 'Loading protected information…';
+
+  app.innerHTML = `
+    <main class="site-shell restricted-shell">
+      ${renderUtility(copy)}
+      <section class="restricted-page">
+        <button class="return-button" data-return-home type="button" aria-label="Return to homepage">←</button>
+        <div class="restricted-content">
+          <div class="restricted-placeholder" aria-label="Restricted image placeholder"><span>Image<br />placeholder</span></div>
+          <p class="restricted-copy">${escapeHtml(paragraph)}</p>
+        </div>
+      </section>
+      ${renderFooter(copy)}
+    </main>
+  `;
+
+  bindUtilityHandlers();
+  app.querySelector('[data-return-home]').addEventListener('click', () => {
+    state.page = 'home';
+    state.restrictedParagraph = '';
+    render();
+  });
+}
+
+function bindUtilityHandlers() {
   app.querySelectorAll('[data-language]').forEach((button) => {
     button.addEventListener('click', () => {
       state.language = button.dataset.language;
@@ -159,19 +270,72 @@ function render() {
     });
   });
 
-  const modal = app.querySelector('#login-modal');
-  const closeModal = () => {
-    modal.hidden = true;
-  };
-  app.querySelector('#login-button').addEventListener('click', () => {
-    modal.hidden = false;
-    app.querySelector('#close-modal').focus();
-  });
-  app.querySelector('#close-modal').addEventListener('click', closeModal);
-  app.querySelector('#close-modal-action').addEventListener('click', closeModal);
-  modal.addEventListener('click', (event) => {
-    if (event.target === modal) closeModal();
+  app.querySelector('[data-auth-action]')?.addEventListener('click', async (event) => {
+    if (event.currentTarget.dataset.authAction === 'login') {
+      state.page = 'auth';
+      state.authError = '';
+      render();
+      app.querySelector('#username').focus();
+      return;
+    }
+
+    try {
+      await signOut();
+      state.session = null;
+      state.page = 'home';
+      state.restrictedParagraph = '';
+      render();
+    } catch (error) {
+      state.authError = error instanceof Error ? error.message : 'Unable to log out.';
+    }
   });
 }
 
+async function openRestrictedPage() {
+  if (!state.session) return;
+  state.page = 'restricted';
+  state.restrictedParagraph = '';
+  render();
+
+  try {
+    state.restrictedParagraph = await getRestrictedContent();
+    if (state.page === 'restricted' && state.session) render();
+  } catch (error) {
+    if (error?.status === 401) {
+      await signOut().catch(() => undefined);
+      state.session = null;
+      state.page = 'home';
+      render();
+      return;
+    }
+    state.restrictedParagraph = 'The restricted information is temporarily unavailable.';
+    if (state.page === 'restricted') render();
+  }
+}
+
+function render() {
+  if (state.page === 'auth') {
+    renderAuthPage();
+    return;
+  }
+  if (state.page === 'restricted') {
+    renderRestrictedPage();
+    return;
+  }
+  renderHomePage();
+}
+
+listenForAuthChanges((session) => {
+  state.session = session;
+  if (!session && state.page === 'restricted') {
+    state.page = 'home';
+    state.restrictedParagraph = '';
+  }
+  render();
+});
+
 render();
+getSession().then((session) => {
+  state.session = session;
+  render();
+}).catch(() => undefined);
