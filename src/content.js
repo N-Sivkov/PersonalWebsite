@@ -40,7 +40,7 @@ const englishContent = {
 };
 const russianContent = {
   name: 'Alex Morgan',
-  RUsummary,
+  summary: RUsummary,
   nav: ['Биография', 'Увлечения', 'Достижения', 'Прочее'],
   links: { github: 'GitHub', resume: 'Резюме', gmail: 'GMail', outlook: 'Outlook' },
   loggedInAs: 'Вы вошли как',
@@ -57,11 +57,11 @@ const russianContent = {
   authSubmit: 'Войти',
   authSubmitting: 'Выполняется вход...',
   sections: { Biography: RUbiography, Interests: RUinterests, Achievements: RUachievements, Extra: RUextra },
-  RUrestricted,
+  restricted: RUrestricted,
 };
 const kazakhContent = {
   name: 'Alex Morgan',
-  KZsummary,
+  summary: KZsummary,
   nav: ['Биография', 'Әуестенулері', 'Жетістіктері', 'Басқа'],
   links: { github: 'GitHub', resume: 'Resume', gmail: 'GMail', outlook: 'Outlook' },
   loggedInAs: 'Кірген пайдаланушы:',
@@ -78,7 +78,7 @@ const kazakhContent = {
   authSubmit: 'Кіру',
   authSubmitting: 'Кіру барысында...',
   sections: { Biography: KZbiography, Interests: KZinterests, Achievements: KZachievements, Extra: KZextra },
-  KZrestricted,
+  restricted: KZrestricted,
 };
 
 export const content = {
