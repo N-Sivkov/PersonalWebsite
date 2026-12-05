@@ -1,0 +1,126 @@
+
+@startuml
+
+top to bottom direction
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+package "Personal website" {
+
+    package "Client side (HTML / CSS / JavaScript)" {
+
+        package "Homepage" {
+            component "Homepage Layout" as Home
+            component "Personal Summary" as Summary
+            component "Resource and Contact Links" as Links
+            component "Section Navigation" as Navigation
+            component "Content Controller" as ContentController
+
+            package "Content Sections" {
+                component "Biography" as Biography
+                component "Interests" as Interests
+                component "Professional Achievements" as Achievements
+                component "Extra" as Extra
+            }
+        }
+
+        package "Shared Interface Components" {
+            component "Authentication Controls" as AuthControls
+            component "Language Selector" as LangSelector
+            component "Localization Controller" as Localization
+            component "Translation Resources" as Translations
+            component "Responsive Styles" as Styles
+            component "Transition Controller" as Transitions
+        }
+
+        package "Authentication Page" {
+            component "Login Form" as LoginForm
+            component "Error Display" as ErrorDisplay
+        }
+
+        package "Restricted Information Vault" {
+            component "Restricted Content View" as VaultView
+        }
+    }
+
+    package "Public Resources" {
+        artifact "Resume (CV) file" as CV
+    }
+
+    package "Server side (PHP)" {
+        component "Authentication Controller" as AuthController
+        component "Session Manager" as SessionManager
+        component "Authorization Guard" as AuthGuard
+        component "Restricted Content Controller" as VaultController
+
+        artifact "Predefined Credentials\n(Password Hashes)" as Credentials
+        artifact "Restricted Content Resources" as RestrictedData
+    }
+}
+
+package "External Resources and Services" {
+    component "GitHub" as GitHub <<external>>
+    component "Gmail" as Gmail <<external>>
+    component "Outlook" as Outlook <<external>>
+}
+
+component "Browser Environment" as Browser <<environment>>
+
+' Homepage structure
+Home *-- Summary
+Home *-- Links
+Home *-- Navigation
+Home *-- ContentController
+Home *-- AuthControls
+Home *-- LangSelector
+
+' Modular content management
+Navigation ..> ContentController : selects section
+ContentController ..> Biography : displays
+ContentController ..> Interests : displays
+ContentController ..> Achievements : displays
+ContentController ..> Extra : displays
+ContentController ..> Transitions : animates switching
+
+' Public and external resources
+Links ..> CV : opens resume
+Links ..> GitHub : opens profile
+Links ..> Gmail : opens prefilled composer
+Links ..> Outlook : opens prefilled composer
+
+' Localization
+LangSelector ..> Localization : selects language
+Localization ..> Browser : reads preferred language
+Localization ..> Translations : loads translations
+Home ..> Localization : localized content
+LoginForm ..> Localization : localized interface
+ErrorDisplay ..> Localization : localized errors
+VaultView ..> Localization : localized interface
+
+' Responsive presentation
+Home ..> Styles
+LoginForm ..> Styles
+VaultView ..> Styles
+
+' Authentication interface
+AuthControls ..> LoginForm : opens login page
+AuthControls ..> AuthController : HTTPS status / logout
+LoginForm ..> AuthController : HTTPS login request
+LoginForm ..> ErrorDisplay : displays failure
+
+' Server-side authentication
+AuthController ..> Credentials : validates credentials
+AuthController ..> SessionManager : creates / checks /\nterminates session
+
+' Vault entry through the Extra section
+Extra ..> AuthController : HTTPS authentication status
+Extra ..> VaultView : provides access link\n[authenticated]
+
+' Restricted information access
+VaultView ..> VaultController : HTTPS content request
+VaultController ..> AuthGuard : verifies authorization
+AuthGuard ..> SessionManager : validates session
+VaultController ..> RestrictedData : retrieves if authorized
+
+@enduml

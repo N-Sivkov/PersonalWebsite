@@ -1,0 +1,85 @@
+
+@startuml
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Visitor" as Visitor
+actor "Authenticated visitor" as AuthVisitor
+
+AuthVisitor --|> Visitor
+
+actor "GitHub" as GitHub <<external system>>
+actor "Gmail" as Gmail <<external system>>
+actor "Outlook" as Outlook <<external system>>
+
+rectangle "Personal website" {
+
+    package "Personal information" {
+        usecase "Browse homepage" as UC_Home
+        usecase "View personal summary" as UC_Summary
+        usecase "Select content section" as UC_Section
+    }
+
+    package "Resources and contact" {
+        usecase "Access GitHub profile" as UC_GitHub
+        usecase "Access resume (CV)" as UC_Resume
+        usecase "Initiate email composition" as UC_Email
+        usecase "Open Gmail composer" as UC_Gmail
+        usecase "Open Outlook composer" as UC_Outlook
+    }
+
+    package "Authentication and restricted access" {
+        usecase "Log in" as UC_Login
+        usecase "Validate credentials" as UC_Validate
+        usecase "Display authentication error" as UC_Error
+        usecase "View authentication status" as UC_Status
+        usecase "Access restricted information" as UC_Vault
+        usecase "Verify session authorization" as UC_Verify
+        usecase "Log out" as UC_Logout
+    }
+
+    package "Localization" {
+        usecase "Initialize website language" as UC_InitLang
+        usecase "Detect browser language" as UC_Detect
+        usecase "Apply English fallback" as UC_Fallback
+        usecase "Switch language" as UC_SwitchLang
+    }
+
+    artifact "Resume (CV) file" as CV
+}
+
+Visitor -- UC_Home
+Visitor -- UC_Section
+Visitor -- UC_GitHub
+Visitor -- UC_Resume
+Visitor -- UC_Email
+Visitor -- UC_Login
+Visitor -- UC_Status
+Visitor -- UC_SwitchLang
+
+AuthVisitor -- UC_Vault
+AuthVisitor -- UC_Logout
+
+UC_Home ..> UC_Summary : <<include>>
+UC_Home ..> UC_InitLang : <<include>>
+
+UC_Login ..> UC_Validate : <<include>>
+UC_Error ..> UC_Login : <<extend>>\n[invalid credentials]
+
+UC_Vault ..> UC_Verify : <<include>>
+
+UC_Gmail --|> UC_Email
+UC_Outlook --|> UC_Email
+
+UC_InitLang ..> UC_Detect : <<include>>
+UC_Fallback ..> UC_InitLang : <<extend>>\n[unsupported language]
+
+UC_Resume ..> CV : accesses
+
+UC_GitHub -- GitHub
+UC_Gmail -- Gmail
+UC_Outlook -- Outlook
+
+@enduml
