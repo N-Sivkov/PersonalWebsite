@@ -2,32 +2,34 @@
 
 ## Product intent & audience
 
-- Small personal website: a single individual presenting themselves (bio, interests, achievements, extras) to visitors — likely recruiters, colleagues, acquaintances.
-- Spec source of truth lives in the repo: `README.md`, `docs/` (sitemap, use case & component diagrams as .png + PlantUML .txt in `docs/diagrams/`, wireframes for average PC and phone in `docs/wireframes/`).
-- Current deliverable: blank prototype — sample text in every segment, CSS placeholder images, no authentication, no server-side, no generated/downloaded assets.
+- Small personal website: a single individual presenting themselves (bio, interests, achievements) to visitors — likely recruiters, colleagues, acquaintances.
+- Spec source of truth lives in the repo: `README.md`, `docs/` (sitemap, diagrams, wireframes for PC and phone).
+- Current deliverable: client-side prototype tagged **v0.1 — Initial prototype**.
 
 ## Brand personality & voice
 
-- Personal, professional yet approachable; copy is placeholder demo text for now.
+- Personal, professional yet approachable; copy is placeholder demo text.
 
 ## Visual design & UX direction
 
-- Wireframe-driven layout: split profile header (name/intro + portrait placeholder) on desktop, stacked sections on mobile.
-- Four content sections rendered as tabs (Biography, Interests, Achievements, Extra) — tab switching without page reload.
-- Persistent navigation links to GitHub, resume, email.
-- Restricted-area preview exists as a non-functional client-side modal (no real sign-in).
-- Language selector EN/ES with browser-language detection.
-- Self-contained styling; external font fetches were removed so the prototype works offline.
-- Responsive: desktop split layout → mobile stacked; keyboard focus states and accessible labels retained.
+- Content reduced to hero (name/intro + portrait) and content tabs (Biography, Interests, Achievements, Extra); "Start a conversation" and "Selected work & notes" sections were removed; the "Independent designer & developer" tagline and the "Available for thoughtful collaborations…" line are gone.
+- Resources tab sits **above** the content menu; both sections span full width within common margins.
+- Resource links: icon-only (subtitles removed), "Find me elsewhere" label above GitHub/resume icons, "Email me" label above two email icons (GMail and Outlook as separate icons). Hover/interaction animation is slight enlargement, not shift-right.
+- Top utility panel (auth status + login/logout button + language selector) is a thin persistent **header** on desktop; on phone it becomes a **footer** that also contains the privacy statement.
+- Language selector: three interactive round elements (same style as resource links, 0.85x scale) in a row left of the login/logout button — not a dropdown. Placeholder-filled for now.
+- Three language slots exist, all currently rendering English copy; localization templates are separated and ready.
+- Restricted-area preview remains a non-functional client-side modal.
+- Self-contained styling (no external font fetches, offline-capable); CSS placeholder portrait; keyboard focus states and accessible labels retained; responsive desktop split → mobile stacked.
 
 ## Decisions, constraints & rationale
 
-- Client-only prototype: no backend, database, or auth until later phases.
-- No asset generation/downloads (except repo communication) to minimize footprint and keep everything placeholder-based.
-- Placeholder portrait done in CSS rather than image files.
+- Client-only prototype: no backend, database, or real auth until later phases.
+- No asset generation/downloads; everything placeholder-based.
+- Utility controls isolated in a persistent bar to keep them visible at all times without adding page weight; placed as footer on mobile per phone wireframe logic.
 
 ## Open questions & assumptions
 
-- Real content (name, bio, links, portrait) not yet provided — sample copy stands in.
-- Auth/server-side behavior for the restricted area is deferred; UX/API design for it still unknown.
+- Real content (name, bio, links, portrait) not yet provided.
+- Auth/server-side behavior for the restricted area is deferred; UX/API design unknown.
 - Final visual design (colors, typography, brand assets) not yet specified beyond wireframes.
+- Which three languages to target, and translations themselves, are undecided — templates are English-only placeholders.
