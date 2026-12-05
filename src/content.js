@@ -10,6 +10,12 @@ import RUinterests from './content/ru/RUinterests.html?raw';
 import RUachievements from './content/ru/RUachievements.html?raw';
 import RUextra from './content/ru/RUextra.html?raw';
 import RUrestricted from './content/ru/RUrestricted.html?raw';
+import KZsummary from './content/kz/KZsummary.html?raw';
+import KZbiography from './content/kz/KZbiography.html?raw';
+import KZinterests from './content/kz/KZinterests.html?raw';
+import KZachievements from './content/kz/KZachievements.html?raw';
+import KZextra from './content/kz/KZextra.html?raw';
+import KZrestricted from './content/kz/KZrestricted.html?raw';
 
 const englishContent = {
   name: 'Alex Morgan',
@@ -55,7 +61,7 @@ const russianContent = {
 };
 const kazakhContent = {
   name: 'Alex Morgan',
-  summary,
+  KZsummary,
   nav: ['Biography', 'Interests', 'Achievements', 'Extra'],
   links: { github: 'GitHub', resume: 'Resume', gmail: 'GMail', outlook: 'Outlook' },
   loggedInAs: 'Logged in as',
@@ -71,8 +77,8 @@ const kazakhContent = {
   password: 'Password',
   authSubmit: 'Log in',
   authSubmitting: 'Signing in…',
-  sections: { Biography: biography, Interests: interests, Achievements: achievements, Extra: extra },
-  restricted,
+  sections: { Biography: KZbiography, Interests: KZinterests, Achievements: KZachievements, Extra: KZextra },
+  KZrestricted,
 };
 
 export const content = {
