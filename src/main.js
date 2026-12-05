@@ -26,58 +26,7 @@ const images = {
   outlook: outlookImage,
 };
 
-const englishContent = {
-  name: 'Alex Morgan',
-  summary: 'I turn complex ideas into calm, useful digital experiences.',
-  intro: 'Welcome to my small corner of the internet. This is a blank prototype for a personal website, with sample copy ready to be replaced by the real story.',
-  nav: ['Biography', 'Interests', 'Achievements', 'Extra'],
-  links: { github: 'GitHub', resume: 'Resume', gmail: 'GMail', outlook: 'Outlook' },
-  loggedInAs: 'Logged in as',
-  loggedOut: 'You are not logged in',
-  login: 'Log in',
-  logout: 'Log out',
-  language: 'Language',
-  privacy: 'Privacy statement',
-  resources: 'Find me elsewhere',
-  email: 'Email me',
-  restrictedAction: 'View the sensitive info',
-  username: 'Username',
-  password: 'Password',
-  authSubmit: 'Log in',
-  authSubmitting: 'Signing in…',
-  sections: {
-    Biography: {
-      kicker: '01 / The short version',
-      title: 'A curious builder with a human-first approach.',
-      body: 'I enjoy making things easier to understand. My work sits between strategy, interface design, and front-end development — always with care for the person on the other side of the screen.',
-      highlights: ['Based in a walkable city', 'Working across design and code', 'Always learning something new'],
-    },
-    Interests: {
-      kicker: '02 / Beyond the work',
-      title: 'The things that keep my ideas moving.',
-      body: 'Away from the screen, I look for patterns in places that do not look related: a good book, a long walk, an overcomplicated recipe, or a conversation with someone who sees the world differently.',
-      highlights: ['Editorial design', 'Slow travel and field notes', 'Coffee, music, and museums'],
-    },
-    Achievements: {
-      kicker: '03 / Selected work',
-      title: 'A few milestones worth remembering.',
-      body: 'This section is a placeholder for professional achievements. It can become a concise, scannable record of the projects, teams, and results that best represent the work.',
-      highlights: ['Led a product redesign', 'Shipped a portfolio of accessible interfaces', 'Mentored an emerging creative team'],
-    },
-    Extra: {
-      kicker: '04 / A little more',
-      title: 'There is more to the story.',
-      body: 'The extra section is reserved for a personal note, a now page, selected recommendations, or restricted information in a future version. For now, it is an invitation to explore.',
-      highlights: ['Restricted area preview', 'Personal recommendations', 'A future notes archive'],
-    },
-  },
-};
-
-const content = {
-  en: englishContent,
-  lang2: { ...englishContent },
-  lang3: { ...englishContent },
-};
+import { content } from './content.js';
 
 const languageOptions = [
   { key: 'en', description: 'English', src: images.english },
@@ -157,9 +106,7 @@ function renderHomePage() {
           <img class="portrait-image" src="${images.portrait}" alt="Portrait placeholder" />
         </div>
         <div class="hero-copy">
-          <h1>${copy.name}<span class="heading-mark">.</span></h1>
-          <p class="hero-summary">${copy.summary}</p>
-          <p class="hero-intro">${copy.intro}</p>
+          ${copy.summary}
         </div>
       </section>
 
@@ -185,15 +132,7 @@ function renderHomePage() {
           ${copy.nav.map((label, index) => `<button class="section-tab ${index === sectionIndex ? 'is-active' : ''}" type="button" data-section="${sectionKeys[index]}"><span>0${index + 1}</span>${label}</button>`).join('')}
         </nav>
         <article class="section-panel" aria-live="polite">
-          <div class="section-panel-head">
-            <p class="eyebrow">${activeSection.kicker}</p>
-            <span class="panel-index">${String(sectionIndex + 1).padStart(2, '0')} / 04</span>
-          </div>
-          <h2>${activeSection.title}</h2>
-          <p class="section-body">${activeSection.body}</p>
-          <div class="highlight-list">
-            ${activeSection.highlights.map((highlight, index) => `<div class="highlight"><span>0${index + 1}</span><p>${highlight}</p></div>`).join('')}
-          </div>
+          ${activeSection}
           ${restrictedAction}
         </article>
       </section>
