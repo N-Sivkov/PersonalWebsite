@@ -4,12 +4,12 @@ import interests from './content/en/interests.html?raw';
 import achievements from './content/en/achievements.html?raw';
 import extra from './content/en/extra.html?raw';
 import restricted from './content/en/restricted.html?raw';
-import RUsummary from './content/en/summary.html?raw';
-import RUbiography from './content/en/biography.html?raw';
-import RUinterests from './content/en/interests.html?raw';
-import RUachievements from './content/en/achievements.html?raw';
-import RUextra from './content/en/extra.html?raw';
-import RUrestricted from './content/en/restricted.html?raw';
+import RUsummary from './content/ru/summary.html?raw';
+import RUbiography from './content/ru/biography.html?raw';
+import RUinterests from './content/ru/interests.html?raw';
+import RUachievements from './content/ru/achievements.html?raw';
+import RUextra from './content/ru/extra.html?raw';
+import RUrestricted from './content/ru/restricted.html?raw';
 
 const englishContent = {
   name: 'Alex Morgan',
