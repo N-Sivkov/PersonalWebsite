@@ -4,7 +4,7 @@
 
 - Small personal website: a single individual presenting themselves (bio, interests, achievements) to visitors — likely recruiters, colleagues, acquaintances.
 - Spec source of truth lives in the repo: `README.md`, `docs/` (sitemap, diagrams, wireframes for PC and phone).
-- Current deliverable: client-side prototype tagged **v0.1 — Initial prototype**.
+- Current deliverable: client-side prototype tagged **v0.1 — Initial prototype**; user manages version tagging manually.
 
 ## Brand personality & voice
 
@@ -16,6 +16,8 @@
 - Resources tab sits **above** the content menu; both sections span full width within common margins.
 - Resource links: icon-only (subtitles removed), "Find me elsewhere" label above GitHub/resume icons, "Email me" label above two email icons (GMail and Outlook as separate icons). Hover/interaction animation is slight enlargement, not shift-right.
 - Top utility panel (auth status + login/logout button + language selector) is a thin persistent **header** on desktop; on phone it becomes a **footer** that also contains the privacy statement.
+- Privacy statement placement: removed from the header on widescreen, now rendered at the bottom of the page there; on smartphone it stays only inside the fixed bottom footer bar.
+- Vertical padding (top/bottom) around main content areas — hero, resources, and tab content — halved from previous values; header/footer and the content menu keep their original padding.
 - Language selector: three interactive round elements (same style as resource links, 0.85x scale) in a row left of the login/logout button — not a dropdown. Placeholder-filled for now.
 - Three language slots exist, all currently rendering English copy; localization templates are separated and ready.
 - Restricted-area preview remains a non-functional client-side modal.
@@ -26,6 +28,7 @@
 - Client-only prototype: no backend, database, or real auth until later phases.
 - No asset generation/downloads; everything placeholder-based.
 - Utility controls isolated in a persistent bar to keep them visible at all times without adding page weight; placed as footer on mobile per phone wireframe logic.
+- Content spacing kept deliberately tighter (half padding) to reduce dead space, while utility bars and the tab menu retain padding to preserve visual separation.
 
 ## Open questions & assumptions
 
@@ -33,3 +36,4 @@
 - Auth/server-side behavior for the restricted area is deferred; UX/API design unknown.
 - Final visual design (colors, typography, brand assets) not yet specified beyond wireframes.
 - Which three languages to target, and translations themselves, are undecided — templates are English-only placeholders.
+- Exact privacy-statement styling/positioning at the desktop page bottom may need refinement once real copy exists.

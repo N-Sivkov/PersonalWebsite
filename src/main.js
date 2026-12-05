@@ -69,7 +69,7 @@ function render() {
   app.innerHTML = `
     <main class="site-shell">
       <header class="topbar" id="topbar">
-        <span class="privacy-statement">${copy.privacy}</span>
+        <span class="privacy-statement mobile-privacy">${copy.privacy}</span>
         <div class="topbar-actions">
           <span class="status-pill"><span class="status-dot"></span>${copy.status}</span>
           <div class="language-picker" role="group" aria-label="${copy.language}">
@@ -124,6 +124,10 @@ function render() {
           </div>
         </article>
       </section>
+
+      <footer class="site-footer">
+        <span class="desktop-privacy">${copy.privacy}</span>
+      </footer>
     </main>
 
     <div class="modal-backdrop" id="login-modal" hidden>
