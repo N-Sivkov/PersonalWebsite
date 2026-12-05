@@ -4,6 +4,12 @@ import interests from './content/en/interests.html?raw';
 import achievements from './content/en/achievements.html?raw';
 import extra from './content/en/extra.html?raw';
 import restricted from './content/en/restricted.html?raw';
+import RUsummary from './content/en/summary.html?raw';
+import RUbiography from './content/en/biography.html?raw';
+import RUinterests from './content/en/interests.html?raw';
+import RUachievements from './content/en/achievements.html?raw';
+import RUextra from './content/en/extra.html?raw';
+import RUrestricted from './content/en/restricted.html?raw';
 
 const englishContent = {
   name: 'Alex Morgan',
@@ -28,7 +34,7 @@ const englishContent = {
 };
 const russianContent = {
   name: 'Alex Morgan',
-  summary,
+  RUsummary,
   nav: ['Биография', 'Увлечения', 'Достижения', 'Прочее'],
   links: { github: 'GitHub', resume: 'Резюме', gmail: 'GMail', outlook: 'Outlook' },
   loggedInAs: 'Вы вошли как',
@@ -44,8 +50,8 @@ const russianContent = {
   password: 'Пароль',
   authSubmit: 'Войти',
   authSubmitting: 'Выполняется вход',
-  sections: { Biography: biography, Interests: interests, Achievements: achievements, Extra: extra },
-  restricted,
+  sections: { Biography: RUbiography, Interests: RUinterests, Achievements: RUachievements, Extra: RUextra },
+  RUrestricted,
 };
 const kazakhContent = {
   name: 'Alex Morgan',
