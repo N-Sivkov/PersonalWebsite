@@ -6,6 +6,25 @@ import {
   signInWithCredentials,
   signOut,
 } from './auth.js';
+import portraitImage from '../images/portrait.png';
+import englishLanguageImage from '../images/EN_US.png';
+import russianLanguageImage from '../images/RU.png';
+import kazakhLanguageImage from '../images/KZ.png';
+import githubImage from '../images/github_logo.png';
+import cvImage from '../images/cv_logo.png';
+import gmailImage from '../images/gmail_logo.png';
+import outlookImage from '../images/outlook_logo.png';
+
+const images = {
+  portrait: portraitImage,
+  english: englishLanguageImage,
+  languageTwo: russianLanguageImage,
+  languageThree: kazakhLanguageImage,
+  github: githubImage,
+  cv: cvImage,
+  gmail: gmailImage,
+  outlook: outlookImage,
+};
 
 const englishContent = {
   name: 'Alex Morgan',
@@ -22,6 +41,10 @@ const englishContent = {
   resources: 'Find me elsewhere',
   email: 'Email me',
   restrictedAction: 'View the sensitive info',
+  username: 'Username',
+  password: 'Password',
+  authSubmit: 'Log in',
+  authSubmitting: 'Signing in…',
   sections: {
     Biography: {
       kicker: '01 / The short version',
@@ -57,9 +80,9 @@ const content = {
 };
 
 const languageOptions = [
-  { key: 'en', label: 'EN', description: 'English' },
-  { key: 'lang2', label: 'L2', description: 'Language placeholder 2' },
-  { key: 'lang3', label: 'L3', description: 'Language placeholder 3' },
+  { key: 'en', description: 'English', src: images.english },
+  { key: 'lang2', description: 'Language placeholder 2', src: images.languageTwo },
+  { key: 'lang3', description: 'Language placeholder 3', src: images.languageThree },
 ];
 
 const state = {
@@ -89,11 +112,13 @@ function currentUserName() {
   return typeof displayName === 'string' && displayName ? displayName : 'x';
 }
 
-function renderUtility(copy) {
+function renderUtility(copy, showAuthAction = true) {
   const authStatus = state.session ? `${copy.loggedInAs} ${escapeHtml(currentUserName())}` : copy.loggedOut;
-  const authAction = state.session
-    ? `<button class="text-button" data-auth-action="logout" type="button">${copy.logout}</button>`
-    : `<button class="text-button" data-auth-action="login" type="button">${copy.login}</button>`;
+  const authAction = showAuthAction
+    ? state.session
+      ? `<button class="text-button" data-auth-action="logout" type="button">${copy.logout}</button>`
+      : `<button class="text-button" data-auth-action="login" type="button">${copy.login}</button>`
+    : '';
 
   return `
     <header class="topbar" id="topbar">
@@ -101,7 +126,7 @@ function renderUtility(copy) {
       <span class="privacy-statement mobile-privacy">${copy.privacy}</span>
       <div class="topbar-actions">
         <div class="language-picker" role="group" aria-label="${copy.language}">
-          ${languageOptions.map((option) => `<button class="language-option ${state.language === option.key ? 'is-active' : ''}" type="button" data-language="${option.key}" aria-label="${option.description}" aria-pressed="${state.language === option.key}">${option.label}</button>`).join('')}
+          ${languageOptions.map((option) => `<button class="language-option ${state.language === option.key ? 'is-active' : ''}" type="button" data-language="${option.key}" aria-label="${option.description}" aria-pressed="${state.language === option.key}"><img src="${option.src}" alt="" /></button>`).join('')}
         </div>
         ${authAction}
       </div>
@@ -128,9 +153,8 @@ function renderHomePage() {
       ${renderUtility(copy)}
 
       <section class="hero" id="top">
-        <div class="hero-placeholder" aria-label="Portrait placeholder">
-          <div class="portrait-shape"></div>
-          <span>Portrait<br />placeholder</span>
+        <div class="hero-placeholder">
+          <img class="portrait-image" src="${images.portrait}" alt="Portrait placeholder" />
         </div>
         <div class="hero-copy">
           <h1>${copy.name}<span class="heading-mark">.</span></h1>
@@ -143,15 +167,15 @@ function renderHomePage() {
         <div class="resource-group">
           <p class="resource-label">${copy.resources}</p>
           <div class="resource-links">
-            <a class="resource-link" href="https://github.com" target="_blank" rel="noreferrer" aria-label="${copy.links.github}"><span class="resource-icon">GH</span></a>
-            <a class="resource-link" href="#top" aria-label="${copy.links.resume}"><span class="resource-icon">CV</span></a>
+            <a class="resource-link" href="https://github.com" target="_blank" rel="noreferrer" aria-label="${copy.links.github}"><span class="resource-icon"><img src="${images.github}" alt="" /></span></a>
+            <a class="resource-link" href="#top" aria-label="${copy.links.resume}"><span class="resource-icon"><img src="${images.cv}" alt="" /></span></a>
           </div>
         </div>
         <div class="resource-group">
           <p class="resource-label">${copy.email}</p>
           <div class="resource-links">
-            <a class="resource-link" href="mailto:hello@example.com" aria-label="${copy.links.gmail}"><span class="resource-icon">G</span></a>
-            <a class="resource-link" href="mailto:hello@example.com" aria-label="${copy.links.outlook}"><span class="resource-icon">O</span></a>
+            <a class="resource-link" href="mailto:hello@example.com" aria-label="${copy.links.gmail}"><span class="resource-icon"><img src="${images.gmail}" alt="" /></span></a>
+            <a class="resource-link" href="mailto:hello@example.com" aria-label="${copy.links.outlook}"><span class="resource-icon"><img src="${images.outlook}" alt="" /></span></a>
           </div>
         </div>
       </section>
@@ -189,21 +213,27 @@ function renderHomePage() {
 }
 
 function renderAuthPage() {
+  const copy = content[state.language];
+
   app.innerHTML = `
-    <main class="auth-page">
-      <button class="return-button" data-return-home type="button" aria-label="Return to homepage">←</button>
-      <form class="auth-form" id="auth-form">
-        <div class="credential-field">
-          <label for="username">Username</label>
-          <input id="username" name="username" type="text" autocomplete="username" required />
-        </div>
-        <div class="credential-field">
-          <label for="password">Password</label>
-          <input id="password" name="password" type="password" autocomplete="current-password" required />
-        </div>
-        <button class="auth-submit" type="submit" ${state.isSubmitting ? 'disabled' : ''}>${state.isSubmitting ? 'Signing in…' : 'Log in'}</button>
-        <p class="auth-error" aria-live="polite">${escapeHtml(state.authError)}</p>
-      </form>
+    <main class="site-shell auth-shell">
+      ${renderUtility(copy, false)}
+      <section class="auth-page">
+        <button class="return-button" data-return-home type="button" aria-label="Return to homepage">←</button>
+        <form class="auth-form" id="auth-form">
+          <div class="credential-field">
+            <label for="username">${copy.username}</label>
+            <input id="username" name="username" type="text" autocomplete="username" required />
+          </div>
+          <div class="credential-field">
+            <label for="password">${copy.password}</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <button class="auth-submit" type="submit" ${state.isSubmitting ? 'disabled' : ''}>${state.isSubmitting ? copy.authSubmitting : copy.authSubmit}</button>
+          <p class="auth-error" aria-live="polite">${escapeHtml(state.authError)}</p>
+        </form>
+      </section>
+      ${renderFooter(copy)}
     </main>
   `;
 

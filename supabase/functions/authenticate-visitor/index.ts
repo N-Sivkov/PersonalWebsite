@@ -9,8 +9,8 @@ const corsHeaders = {
 const credentials = {
   Test1: {
     email: "test1@personal-website.invalid",
-    salt: "nb9wGoAv11QVfujO/Xz11g==",
-    hash: "YAB25j1vroJp9OXXFN5nLctP8E4Bgy3/pkTQf+cqMC0=",
+    salt: "Drfj7YdnonZN+bkRqQd2iw==",
+    hash: "sEQ5/aMBWBT6FpIqpJCo3hJtNgMDL07EA3/NFg63/dw="
   },
   TestNumberTwo: {
     email: "testnumbertwo@personal-website.invalid",
@@ -115,6 +115,14 @@ Deno.serve(async (request: Request) => {
         return jsonResponse({ error: "Authentication is unavailable" }, 503);
       }
       user = createdUser.user;
+    } else {
+      const { error: updateError } = await adminClient.auth.admin.updateUserById(user.id, {
+        password,
+        user_metadata: { display_name: username },
+      });
+      if (updateError) {
+        return jsonResponse({ error: "Authentication is unavailable" }, 503);
+      }
     }
 
     const { data: sessionData, error: signInError } = await signInClient.auth.signInWithPassword({
