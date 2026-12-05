@@ -6,7 +6,8 @@ const englishContent = {
   intro: 'Welcome to my small corner of the internet. This is a blank prototype for a personal website, with sample copy ready to be replaced by the real story.',
   nav: ['Biography', 'Interests', 'Achievements', 'Extra'],
   links: { github: 'GitHub', resume: 'Resume', gmail: 'GMail', outlook: 'Outlook' },
-  status: 'Public preview',
+  loggedInAs: 'Logged in as',
+  loggedOut: 'You are not logged in',
   login: 'Log in / Log out',
   language: 'Language',
   privacy: 'Privacy statement',
@@ -55,6 +56,8 @@ const languageOptions = [
 const state = {
   language: 'en',
   section: 'Biography',
+  isLoggedIn: false,
+  userName: 'x',
 };
 
 const app = document.querySelector('#app');
@@ -65,13 +68,14 @@ function render() {
   const sectionIndex = sectionKeys.indexOf(state.section);
   const selectedKey = sectionKeys[sectionIndex === -1 ? 0 : sectionIndex];
   const activeSection = copy.sections[selectedKey];
+  const authStatus = state.isLoggedIn ? `${copy.loggedInAs} ${state.userName}` : copy.loggedOut;
 
   app.innerHTML = `
     <main class="site-shell">
       <header class="topbar" id="topbar">
+        <span class="status-pill ${state.isLoggedIn ? 'is-logged-in' : ''}"><span class="status-dot"></span>${authStatus}</span>
         <span class="privacy-statement mobile-privacy">${copy.privacy}</span>
         <div class="topbar-actions">
-          <span class="status-pill"><span class="status-dot"></span>${copy.status}</span>
           <div class="language-picker" role="group" aria-label="${copy.language}">
             ${languageOptions.map((option) => `<button class="language-option ${state.language === option.key ? 'is-active' : ''}" type="button" data-language="${option.key}" aria-label="${option.description}" aria-pressed="${state.language === option.key}">${option.label}</button>`).join('')}
           </div>
