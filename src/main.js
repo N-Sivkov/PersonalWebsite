@@ -14,6 +14,7 @@ import githubImage from '../images/github_logo.png';
 import cvImage from '../images/cv_logo.png';
 import gmailImage from '../images/gmail_logo.png';
 import outlookImage from '../images/outlook_logo.png';
+import cvFile from '../docs/docs/CV.pdf';
 
 const images = {
   portrait: portraitImage,
@@ -115,7 +116,7 @@ function renderHomePage() {
           <p class="resource-label">${copy.resources}</p>
           <div class="resource-links">
             <a class="resource-link" href="https://github.com" target="_blank" rel="noreferrer" aria-label="${copy.links.github}"><span class="resource-icon"><img src="${images.github}" alt="" /></span></a>
-            <a class="resource-link" href="#top" aria-label="${copy.links.resume}"><span class="resource-icon"><img src="${images.cv}" alt="" /></span></a>
+            <a class="resource-link" href="${cvFile}" target="_blank" rel="noreferrer" aria-label="${copy.links.resume}"><span class="resource-icon"><img src="${images.cv}" alt="" /></span></a>
           </div>
         </div>
         <div class="resource-group">
@@ -175,6 +176,8 @@ function renderAuthPage() {
       ${renderFooter(copy)}
     </main>
   `;
+
+  bindUtilityHandlers();
 
   app.querySelector('[data-return-home]').addEventListener('click', () => {
     state.page = 'home';
