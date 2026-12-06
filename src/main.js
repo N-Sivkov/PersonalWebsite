@@ -14,7 +14,7 @@ import githubImage from '../images/github_logo.png';
 import cvImage from '../images/cv_logo.png';
 import gmailImage from '../images/gmail_logo.png';
 import outlookImage from '../images/outlook_logo.png';
-import cvFile from '../docs/docs/CV.pdf';
+import cvFile from '/docs/docs/CV.pdf';
 
 const images = {
   portrait: portraitImage,
