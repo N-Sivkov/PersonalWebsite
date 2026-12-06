@@ -115,7 +115,7 @@ function renderHomePage() {
         <div class="resource-group">
           <p class="resource-label">${copy.resources}</p>
           <div class="resource-links">
-            <a class="resource-link" href="https://github.com" target="_blank" rel="noreferrer" aria-label="${copy.links.github}"><span class="resource-icon"><img src="${images.github}" alt="" /></span></a>
+            <a class="resource-link" href="https://github.com/N-Sivkov" target="_blank" rel="noreferrer" aria-label="${copy.links.github}"><span class="resource-icon"><img src="${images.github}" alt="" /></span></a>
             <a class="resource-link" href="${cvFile}" target="_blank" rel="noreferrer" aria-label="${copy.links.resume}"><span class="resource-icon"><img src="${images.cv}" alt="" /></span></a>
           </div>
         </div>
